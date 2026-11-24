@@ -1,0 +1,35 @@
+{
+  "name": "apb-league",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "prebuild": "node scripts/social-image.mjs && node scripts/optimize-images.mjs",
+    "build": "next build",
+    "start": "node scripts/serve-static.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/check-countdown.mjs && node scripts/check-enquiry.mjs && node scripts/check-export.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "latest",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "latest",
+    "@playwright/test": "latest",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "eslint": "^10.15.0",
+    "eslint-config-next": "16.4.6",
+    "lighthouse": "latest",
+    "sharp": "latest",
+    "tailwindcss": "4.3.5",
+    "typescript": "latest"
+  }
+}

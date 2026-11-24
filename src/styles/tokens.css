@@ -1,0 +1,18 @@
+@layer theme {
+  :root {
+    --navy: #080f1f;
+    --deep-navy: #111c30;
+    --lime: #c5ff35;
+    --off-white: #f5f6f8;
+    --white: #fff;
+    --muted: #94a3b8;
+    --ink-muted: #536072;
+    --line-dark: #2c374a;
+    --line-light: #d9dde4;
+    --surface: #152137;
+    --error: #ffb1b7;
+    --content-width: 1440px;
+    --gutter: clamp(1.25rem, 4vw, 5rem);
+    --ease-out: cubic-bezier(.2,.7,.2,1);
+  }
+}
