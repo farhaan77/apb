@@ -1,5 +1,14 @@
 # Modern Web Guidance integration
 
+## Hero video update — 28 November 2026
+
+Searched `autoplay background video` using the current official CLI, then retrieved and read `lazy-load-video-and-audio` and `accessibility` before implementation.
+
+- **`lazy-load-video-and-audio`**: I omit native lazy loading on the hero, give the video integer width/height dimensions, and retain the prioritized image as the initial visual. The guide says, “Omit the loading attribute on above-the-fold media”. Playback respects reduced motion, Data Saver and viewport visibility; the file is not requested for reduced-motion users until they explicitly play it.
+- **`accessibility`**: I use a real keyboard-operable button with its visible text as its accessible name, keep decorative media out of the accessibility tree and preserve focus styling. The guide says, “Prefer HTML elements and attributes to ARIA”. A pause mechanism remains available whenever motion is playing.
+
+Asset preparation, behavior and targeted Chrome checks are documented in `HERO-VIDEO.md`. The remaining notes below describe the original homepage implementation.
+
 Installed with `npx.cmd --yes modern-web-guidance@latest install` on 24 November 2026. The official installer detected Codex and installed `.agents/skills/modern-web-guidance/`. Searched for accessible modal dialogs, responsive page layouts and optimized image loading, then retrieved the applicable guides before implementation.
 
 References: [official repository](https://github.com/GoogleChrome/modern-web-guidance), [Chrome documentation](https://developer.chrome.com/docs/modern-web-guidance/).

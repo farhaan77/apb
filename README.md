@@ -31,16 +31,16 @@ npm.cmd run check
 
 `check` verifies countdown edge cases, enquiry validation, exported local assets, section targets, unique IDs, responsive image variants, social imagery and important metadata. It is a source/export check, not a browser or screen-reader audit.
 
-**Verification performed:** production build, ESLint, TypeScript, countdown and validation checks, export integrity checks, and an HTTP 200 response from the development server.
+**Verification performed:** production build, ESLint, TypeScript, countdown and validation checks, export integrity checks, and targeted Chrome hero-video checks at six screen sizes. The hero checks cover autoplay, looping, pause/play, reduced motion, fallback behavior, byte-range delivery, page overflow and automated accessibility within the hero.
 
-**Verification limit:** desktop/mobile browser review and interaction tests were not completed. The available in-app browser was unavailable; Computer Use then stopped because it could not confidently verify the current Chrome URL. No Lighthouse scores, Core Web Vitals measurements, responsive screenshot claims or WCAG conformance certification are claimed. Before a client presentation, review at 1920, 1440, 1280, 768, 390 and 320 pixels; test all controls, keyboard focus, reduced motion, and both enquiry forms.
+**Verification limit:** the video update was tested in desktop Chrome at responsive widths; it does not constitute a full-site interaction audit, screen-reader test, physical mobile-device test or WCAG certification. No new Lighthouse or field Core Web Vitals measurements are claimed. Detailed hero results and asset preparation are in [HERO-VIDEO.md](docs/HERO-VIDEO.md).
 
 ## Architecture
 
 - Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, native CSS and Lucide.
 - `src/app/page.tsx` composes the homepage in the required 15-section order.
 - `src/components/sections.tsx` supplies static server-rendered editorial sections.
-- `header`, `match-ticker`, `countdown`, `fixtures`, and `modal` are bounded client components for interactions.
+- `header`, `match-ticker`, `countdown`, `fixtures`, `modal`, and `hero-video` are bounded client components for interactions.
 - Native `<dialog>.showModal()` supplies focus containment, background inertness, Escape dismissal and focus return. Visible close buttons work across supported browsers.
 - Fixture tabs use ARIA tab semantics with Left/Right/Home/End keyboard navigation.
 - `src/lib/countdown.ts` and `src/lib/enquiry.ts` hold independently checkable logic.
@@ -58,6 +58,10 @@ npm.cmd run check
 6. Replace news and media previews with approved editorial content. The video modal deliberately contains a clearly labelled placeholder; it does not play unrelated footage.
 7. Replace fictional sponsor marks only after sponsorship agreements are confirmed. Replace reserved contact addresses and social preview modals with verified destinations.
 8. Set the real domain in `src/app/layout.tsx`, add the production canonical URL, and review Open Graph metadata. Remove `robots: noindex`, `public/robots.txt` disallow rules, and the static server's `X-Robots-Tag` only after official content is approved. No fictional sports event structured data is emitted.
+
+## Hero video
+
+The original homepage now uses an 18-second, 1.88 MB silent MP4 loop behind the existing hero text, with a navy overlay and pause/play control. The full uploaded source is not in this repository or the Render build. The original image remains the loading, reduced-motion, Data Saver and error fallback. See [video source and encoding notes](docs/HERO-VIDEO.md). Run `node scripts/check-hero-video.mjs` against the local production preview for targeted Chrome playback and accessibility checks.
 
 ## Enquiry behavior
 
