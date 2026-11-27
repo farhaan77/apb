@@ -68,3 +68,27 @@ Registration and partnership CTAs open validated demo forms. They do not call fe
 The navy/lime identity combines oversized condensed display typography, court geometry, geometric franchise crests and original campaign imagery. Static content remains available without JavaScript, with a no-script explanation for interactive features. Layouts use Grid/Flexbox, a fixture container query, bounded fluid typography, scroll snapping, a scrollable semantic standings table, image aspect ratios, visible focus rings and reduced-motion rules.
 
 Google's Modern Web Guidance was installed project-locally through its official installer. Implementation notes are in [Modern Web Guidance](docs/MODERN-WEB-GUIDANCE.md). Reference research used [IPL](https://www.iplt20.com/), [Big Bash](https://www.bigbash.com.au/) and [ILT20](https://www.ilt20.ae/) for match/editorial hierarchy and team/standings prominence; no source code, brand assets or photography was copied.
+
+## Deploy the first demo on Render
+
+This repository contains the original navy-and-lime APB homepage. The other demo options are separate projects. The first demo's design and interactions are unchanged by the Render preparation.
+
+Repository: https://github.com/farhaan77/apb
+
+Use **New → Blueprint** in Render and connect this repository. The root `render.yaml` configures a Static Site. Alternatively, use **New → Static Site** with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Branch | `main` |
+| Root directory | Leave blank |
+| Build command | `npm ci --include=dev && npm run build && npm run check` |
+| Publish directory | `out` |
+| Start command | Not required for a Static Site |
+
+`.node-version` pins Node.js 24.18.0, the version used for local validation. Build dependencies are explicitly included because Sharp, Tailwind and TypeScript are needed to create the export. The lockfile includes Linux native packages for Render's build environment. No database, backend or API credentials are needed.
+
+Render supplies `RENDER_EXTERNAL_URL` during the build. Social image URLs use it automatically. For a custom domain, set the optional build environment variable `SITE_URL` to the full HTTPS origin and rebuild. Without either variable, local builds retain the existing demo origin. The original Sites project identity in `.openai/hosting.json` is retained and is not used by Render.
+
+The Blueprint adds noindex and content-type headers, plus immutable caching for hashed Next.js assets. The fictional prototype remains excluded from search indexing. Render deployment is a separate step after pushing this repository; no Render service is created by a Git push alone.
+
+References: [Render Next.js static export guide](https://render.com/docs/deploy-nextjs-app), [Blueprint specification](https://render.com/docs/blueprint-spec), [default environment variables](https://render.com/docs/environment-variables).

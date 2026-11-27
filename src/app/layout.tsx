@@ -4,7 +4,7 @@ import './globals.css';
 const display = localFont({ src: '../../public/fonts/barlow-800.woff2', variable: '--font-display', display: 'swap', weight: '800' });
 const body = localFont({ src: [{ path: '../../public/fonts/inter-400.woff2', weight: '400' },{ path: '../../public/fonts/inter-700.woff2', weight: '700' }], variable: '--font-body', display: 'swap' });
 export const metadata: Metadata = {
-  metadataBase: new URL('https://apb-league-iignite.farhaan786in.chatgpt.site'),
+  metadataBase: new URL(process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://apb-league-iignite.farhaan786in.chatgpt.site'),
   title: "APB | The Interior Industry's Pickleball League | iignite",
   description: 'Discover APB, a competitive pickleball league bringing together the interior design and architecture industry. Explore teams, fixtures, standings and tournament updates.',
   robots: { index: false, follow: false },
