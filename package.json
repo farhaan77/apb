@@ -10,7 +10,8 @@
     "start": "node scripts/serve-static.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check": "node scripts/check-countdown.mjs && node scripts/check-enquiry.mjs && node scripts/check-export.mjs"
+    "check": "node --test scripts/tournament.test.mjs && node scripts/check-countdown.mjs && node scripts/check-enquiry.mjs && node scripts/check-export.mjs",
+    "test:tournament": "node --test scripts/tournament.test.mjs"
   },
   "dependencies": {
     "lucide-react": "latest",

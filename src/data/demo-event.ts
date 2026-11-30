@@ -1,0 +1,9 @@
+import {teams} from './teams.ts';
+import type {DemoState,Player} from '../lib/tournament/types.ts';
+
+const men=['Arjun Mehta','Kabir Shah','Dev Malhotra','Rohan Sethi','Vihaan Desai','Ayaan Verma','Neil Kapoor','Aditya Nair','Kunal Rao','Ishaan Bhat','Reyansh Joshi','Dhruv Menon','Aryan Khanna','Sahil Jain','Vikram Iyer','Pranav Sen','Nikhil Bose','Rahul Kohli','Aarav Kulkarni','Yash Arora','Rishi Patel','Harsh Sinha','Sameer Dutta','Varun Shah'];
+const women=['Rhea Kapoor','Ananya Rao','Aditi Mehta','Diya Sethi','Tara Desai','Mira Verma','Sana Nair','Ira Malhotra','Avni Bhat','Kiara Joshi','Naina Menon','Sara Khanna','Myra Jain','Zoya Iyer','Isha Sen','Riya Bose','Anika Kohli','Navya Kulkarni','Pihu Arora','Sia Patel','Kavya Sinha','Meera Dutta','Aisha Shah','Veda Roy'];
+export function createDemo(fullAuction=false):DemoState{
+  const players:Player[]=teams.flatMap((t,i)=>Array.from({length:6},(_,j)=>({id:`p-${String(i*6+j+1).padStart(3,'0')}`,name:(j<3?men:women)[i*3+j%3],company:t.company,category:j<3?'Men' as const:'Women' as const,status:!fullAuction&&(i<4||j<5)?'sold' as const:'available' as const})));
+  return {version:1,revision:0,settings:{name:'APB Season 01',venue:'The Design Arena, Mumbai',startsAt:'2027-02-06T09:00:00+05:30',courtCount:4,slotMinutes:90,target:11,winBy:2,winPoints:3,purse:400000,basePrice:10000,increment:5000,auctionEnabled:true,configured:false},teams:teams.map((t,seed)=>({...t,seed})),players,allocations:players.filter(p=>p.status==='sold').map(p=>{const i=Number(p.id.slice(2))-1;return {playerId:p.id,teamId:teams[Math.floor(i/6)].id,amount:10000+(i%5)*5000,method:'seed' as const};}),bid:null,bidHistory:[],lotId:null,rostersLocked:false,groupsLocked:false,groups:Object.fromEntries(teams.map((t,i)=>[t.id,i<4?'A':'B'])),fixtures:[],activity:[fullAuction?'Full auction sample loaded with 48 available players.':'Starter sample loaded with 44 player allocations.']};
+}

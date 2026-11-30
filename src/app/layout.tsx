@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import '../styles/platform.css';
 const display = localFont({ src: '../../public/fonts/barlow-800.woff2', variable: '--font-display', display: 'swap', weight: '800' });
 const body = localFont({ src: [{ path: '../../public/fonts/inter-400.woff2', weight: '400' },{ path: '../../public/fonts/inter-700.woff2', weight: '700' }], variable: '--font-body', display: 'swap' });
 export const metadata: Metadata = {

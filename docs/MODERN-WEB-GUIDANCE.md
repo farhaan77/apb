@@ -1,5 +1,17 @@
 # Modern Web Guidance integration
 
+## Phase 1 tournament platform — 30 November 2026
+
+Searched browser persistence and responsive forms/tables; retrieved and read `forms`, `responsive-table`, `responsive-design`, then searched confirmation modals and retrieved `dialog` and `accessibility`. The persistence search had no specific guide; browser storage and React external-store behavior were checked against MDN and React documentation.
+
+- **`forms`**: I use native constraints and focus the domain-error summary after a rejected operation. The guide says, “DO move focus to the first invalid field”. Group selections require an explicit save; sample details are labelled as fictional. Controls use at least 16px text and 48px height.
+- **`responsive-table`**: I keep standings as semantic comparison tables with scoped headers, captions, sticky row/column headers and named keyboard-scrollable wrappers. The guide says, “Apply `position: sticky` to both column headers and row headers.” This preserves team context on narrow screens; fixture schedules use cards instead of forcing every table into stacked rows.
+- **`responsive-design`**: I size operational grids from the available main panel, including the organizer sidebar. The guide says, “Use `@container` queries”. Dynamic viewport height and bounded rem-based type keep mobile layouts usable without changing campaign styles.
+- **`dialog`**: I open native confirmation dialogs with `showModal()`, name them with `useId()`, initially focus Cancel, and retain native Escape/focus return. The guide says, “DON'T open it with `show()` or the `open` attribute.” Modal and backdrop overscroll containment is progressive enhancement; no body scroll locking or experimental invoker-command dependency is added.
+- **`accessibility`**: I give repeated franchise controls unique explicit label/control IDs, preserve outlines, focus the new heading on section navigation and keep score announcements separate from the entire scoreboard. The guide says, “Provide distinguishable accessible names for navigation regions”. Named navigation, skip access and native controls support keyboard operation; automated scans complement the workflow rehearsal, without implying certification.
+
+Technical references: [React external stores](https://react.dev/reference/react/useSyncExternalStore), [MDN localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage), [MDN storage event](https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event), and the installed Next.js static export/trailing-slash guides. The stored object is cached between changes and the server snapshot is stable for hydration. Same-origin tab notifications do not imply multi-device synchronization.
+
 ## Hero video update — 28 November 2026
 
 Searched `autoplay background video` using the current official CLI, then retrieved and read `lazy-load-video-and-audio` and `accessibility` before implementation.

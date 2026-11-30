@@ -1,10 +1,28 @@
 # APB — Where Design Meets the Game
 
-A complete, responsive homepage prototype for APB, the interior industry's pickleball league by iignite. No official expansion of APB is invented. All franchises, players, companies, sponsors, results, venues and tournament figures are demonstration content.
+A responsive APB website and connected Phase 1 tournament demonstration for APB, the interior industry's pickleball league by iignite. No official expansion of APB is invented. All franchises, players, companies, sponsors, results, venues and tournament figures are demonstration content.
+
+## Phase 1 tournament platform
+
+The original homepage and hero video are preserved. A small homepage gateway opens three connected interfaces:
+
+| Interface | URL | Function |
+| --- | --- | --- |
+| Organizer CMS | `/admin/` | Event setup, sample players, franchises, auction, groups, courts, fixtures, scoring overview, standings, knockouts and results |
+| Referee portal | `/referee/` | Assigned court/matches, start, point scoring, undo, five-game scorecard and confirmed final result |
+| Public tournament hub | `/tournament/` | Overview, squads, allocation results, fixtures/scores, standings, brackets and champion |
+
+Use **one browser profile and origin** for the complete presentation. Fictional state persists in local storage and updates other open tabs on that origin. Different devices do not synchronize. Reset and full-auction reset are on the organizer dashboard.
+
+**Quick demo:** Save tournament settings → optionally register a sample/edit a franchise → record a bid and confirm sale → fill remaining squads → close auction/lock rosters → save and lock balanced groups → generate fixtures → score/confirm an encounter as referee → simulate or score remaining group results → generate semifinals → score/confirm both semifinals → score/confirm the automatically created grand final → reveal the champion. Direct allocation is available instead of auction mode.
+
+The starter has 8 franchises, 48 fictional players, 44 allocations and four open roster places. Squads require 3 Men + 3 Women. Two groups produce 12 group encounters, followed by 2 semifinals and 1 final. Each encounter plays five category games to 11 or 15, win by two. Only confirmed full results count. The campaign homepage’s original illustrative figures remain separate.
+
+See [complete presentation instructions, architecture, checks and limitations](docs/PHASE-1-DEMO.md) and [reference conflicts, assumptions and development backlog](docs/PHASE-1-PLAN.md). The browser engine is a local demonstration, with no real accounts, online bidding, payments or production audit/security guarantees. Future scope includes manual court swapping, editable schedules, advanced formats, remote bidding, PWA/offline and device sync, multi-sport, multi-tenancy, super-admin, licensing and advanced analytics/broadcasting. **Phase 1 feature development stops here for review.**
 
 ## Run locally
 
-Requires Node.js 22.13+ (Node.js 24 recommended).
+Use Node.js 24.18.0, matching `.node-version` and the Render build.
 
 ```powershell
 npm.cmd ci
@@ -29,11 +47,21 @@ npm.cmd run build
 npm.cmd run check
 ```
 
-`check` verifies countdown edge cases, enquiry validation, exported local assets, section targets, unique IDs, responsive image variants, social imagery and important metadata. It is a source/export check, not a browser or screen-reader audit.
+`check` first runs the tournament engine tests, then verifies countdown edge cases, enquiry validation, exported local assets, section targets, unique IDs, responsive image variants, social imagery and important metadata. It is a source/export check, not a browser or screen-reader audit.
 
 **Verification performed:** production build, ESLint, TypeScript, countdown and validation checks, export integrity checks, and targeted Chrome hero-video checks at six screen sizes. The hero checks cover autoplay, looping, pause/play, reduced motion, fallback behavior, byte-range delivery, page overflow and automated accessibility within the hero.
 
 **Verification limit:** the video update was tested in desktop Chrome at responsive widths; it does not constitute a full-site interaction audit, screen-reader test, physical mobile-device test or WCAG certification. No new Lighthouse or field Core Web Vitals measurements are claimed. Detailed hero results and asset preparation are in [HERO-VIDEO.md](docs/HERO-VIDEO.md).
+
+## Tournament checks
+
+```powershell
+npm.cmd run test:tournament
+# With the production preview running in another terminal:
+node scripts/qa-tournament.mjs
+```
+
+The Chrome rehearsal covers registration/auction through the champion, reset, direct allocation, persistence/storage failure, 36 responsive route layouts at six widths and 11 automated accessibility scans. See the Phase 1 guide for the tested scope and limits. No new runtime dependencies or backend service were introduced. Render continues building the static `out/` directory; directory-based exports support direct links to all three portals.
 
 ## Architecture
 
